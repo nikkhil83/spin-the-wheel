@@ -134,19 +134,23 @@ function App() {
     : "#d9eee6";
 
   // Wheel labels
-  const getWheelLabels = () => {
-    const total = participants.length;
+ 
+const getWheelLabels = () => {
+  const total = participants.length;
 
-    return participants.map((person, index) => {
-      const angle =
-        (index * 360) / total + 180 / total;
+  return participants.map((person, index) => {
+    const angle =
+      (index * 360) / total +
+      180 / total -
+      90;
 
-      return {
-        name: person,
-        angle: angle,
-      };
-    });
-  };
+    return {
+      name: person,
+      angle: angle,
+    };
+  });
+};
+
 
   return (
     <div className="app">
